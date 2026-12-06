@@ -14,12 +14,12 @@ const server = http.createServer((req, res) => {
 
   fs.readFile(filePath, (err, file) => {
     if (err) {
-      res.writeHead(505, { 'Content-type': 'application/json' });
+      res.writeHead(500, { 'Content-type': 'application/json' });
       res.end(JSON.stringify({ message: 'Server Error!' }));
       return;
     }
 
-    if (fileName === 'pages/404.html') {
+    if (fileName === '404.html') {
       res.writeHead(404, { 'Content-type': 'text/html' });
       res.end(file);
       return;
@@ -30,5 +30,4 @@ const server = http.createServer((req, res) => {
   });
 });
 
-server.listen(8080);
-console.log('Server is running at port 8080');
+server.listen(8080, () => console.log('Server is running at port 8080'));
