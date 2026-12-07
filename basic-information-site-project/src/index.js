@@ -1,33 +1,35 @@
-const http = require('node:http');
-const path = require('node:path');
-const fs = require('node:fs');
+import express from 'express';
+import path from 'node:path';
 
-const paths = {
+const app = express();
+
+const files = {
   '/': 'index.html',
   '/about': 'about.html',
   '/contact-me': 'contact-me.html',
 };
+const root = import.meta.dirname;
 
-const server = http.createServer((req, res) => {
-  const fileName = paths[req.url] || '404.html';
-  const filePath = path.join(__dirname, 'pages', fileName);
-
-  fs.readFile(filePath, (err, file) => {
-    if (err) {
-      res.writeHead(500, { 'Content-type': 'application/json' });
-      res.end(JSON.stringify({ message: 'Server Error!' }));
-      return;
-    }
-
-    if (fileName === '404.html') {
-      res.writeHead(404, { 'Content-type': 'text/html' });
-      res.end(file);
-      return;
-    }
-
-    res.writeHead(200, { 'Content-type': 'text/html' });
-    res.end(file);
-  });
+app.get('/', (req, res) => {
+  const file = files[req.path];
+  res.sendFile(path.join(root, '/pages', file));
+});
+app.get('/about', (req, res) => {
+  const file = files[req.path];
+  res.sendFile(path.join(root, '/pages', file));
+});
+app.get('/contact-me', (req, res) => {
+  const file = files[req.path];
+  res.sendFile(path.join(root, '/pages', file));
+});
+app.use((req, res) => {
+  res.status(404).sendFile(path.join(root, '/pages', '/404.html'));
 });
 
-server.listen(8080, () => console.log('Server is running at port 8080'));
+app.listen(8080, (err) => {
+  if (err) {
+    console.error(err);
+    return;
+  }
+  console.log('Server is running at port 8080');
+});
