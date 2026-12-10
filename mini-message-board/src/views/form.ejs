@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include('partials/head', { pageTitle: title }) %>
+  </head>
+  <body>
+    <main>
+      <h1><%= title %></h1>
+
+      <form class="form" action="/new" method="POST">
+        <div class="field">
+          <label for="messageUser">Your name</label>
+          <input type="text" id="messageUser" name="messageUser" required />
+        </div>
+
+        <div class="field">
+          <label for="messageText">Message</label>
+          <textarea id="messageText" name="messageText" required></textarea>
+        </div>
+
+        <button class="btn" type="submit">Post message</button>
+      </form>
+
+      <a class="back-link" href="/">Back to messages</a>
+    </main>
+  </body>
+</html>
