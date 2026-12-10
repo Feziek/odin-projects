@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include('partials/head', { pageTitle: 'Message from ' + user }) %>
+  </head>
+  <body>
+    <main>
+      <h1>Message</h1>
+
+      <article class="item message-detail">
+        <p class="item-user"><%= user %></p>
+        <p class="item-text"><%= text %></p>
+        <p class="item-date"><%= new Date(added).toLocaleString('en-US', { dateStyle: 'long', timeStyle: 'short'}) %></p>
+      </article>
+
+      <a class="back-link" href="/">Back to messages</a>
+    </main>
+  </body>
+</html>
