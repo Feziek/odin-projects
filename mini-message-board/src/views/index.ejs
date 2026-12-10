@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include('partials/head', { pageTitle: title }) %>
+  </head>
+  <body>
+    <main>
+      <h1><%= title %></h1>
+
+      <% if (messages.length === 0) { %>
+        <p class="empty-state">No messages yet. Add the first one.</p>
+      <% } else { %>
+        <div class="grid">
+          <% messages.forEach(message => { %>
+            <article class="item">
+              <p class="item-user"><%= message.user %></p>
+              <p class="item-text"><%= message.text %></p>
+              <p class="item-date"><%= new Date(message.added).toLocaleString('en-US', {  dateStyle: 'long', timeStyle: 'short' }) %></p>
+              <a
+                class="item-link"
+                href="/message/<%= message.id %>"
+                aria-label="View message from <%= message.user %>"
+                >View</a
+              >
+            </article>
+          <% }) %>
+        </div>
+      <% } %>
+
+      <a class="btn" href="/new">Add new message</a>
+    </main>
+  </body>
+</html>
