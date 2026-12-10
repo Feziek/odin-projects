@@ -12,3 +12,7 @@ export const messages = [
     added: new Date(),
   },
 ];
+
+export function getMessageById(id) {
+  return messages.find((message) => message.id === id);
+}
