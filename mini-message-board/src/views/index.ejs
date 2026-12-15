@@ -13,9 +13,9 @@
         <div class="grid">
           <% messages.forEach(message => { %>
             <article class="item">
-              <p class="item-user"><%= message.user %></p>
-              <p class="item-text"><%= message.text %></p>
-              <p class="item-date"><%= new Date(message.added).toLocaleString('en-US', {  dateStyle: 'long', timeStyle: 'short' }) %></p>
+              <p class="item-user"><%= message.username %></p>
+              <p class="item-text"><%= message.message %></p>
+              <p class="item-date"><%= new Date(message.created_at).toLocaleString('en-US', {  dateStyle: 'long', timeStyle: 'short' }) %></p>
               <a
                 class="item-link"
                 href="/message/<%= message.id %>"
