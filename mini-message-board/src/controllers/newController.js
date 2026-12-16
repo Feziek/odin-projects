@@ -1,16 +1,11 @@
-import { messages } from '../db.js';
+import { insertNewMessage } from '../db/queries.js';
 
 export function getForm(req, res) {
   res.render('form', { title: 'Add new message' });
 }
 
-export function submitForm(req, res) {
+export async function submitForm(req, res) {
   const { messageUser, messageText } = req.body;
-  messages.push({
-    id: crypto.randomUUID(),
-    user: messageUser,
-    text: messageText,
-    added: new Date(),
-  });
+  await insertNewMessage(messageUser, messageText);
   res.redirect('/');
 }
