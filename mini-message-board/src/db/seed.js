@@ -16,10 +16,17 @@ INSERT INTO messages (username, message)
 `;
 
 async function main() {
-  console.log('...seeding');  
-  const { HOST, USER, PASSWORD, DATABASE, DBPORT } = process.env;
+  console.log('...seeding');
+  // const { HOST, USER, PASSWORD, DATABASE, DBPORT } = process.env;
+
+  const connectionString = process.env.DATABASE_PUBLIC_URL;
+  const { hostname, port } = new URL(connectionString);
+  console.log(`Seeding to ${hostname}:${port}`);
+
   const client = new Client({
-    connectionString: `postgresql://${USER}:${PASSWORD}@${HOST}:${DBPORT}/${DATABASE}`,
+    // for local db
+    // connectionString: `postgresql://${USER}:${PASSWORD}@${HOST}:${DBPORT}/${DATABASE}`,
+    connectionString,
   });
 
   await client.connect();
